@@ -1,13 +1,15 @@
+import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 import { SiteMenuBar } from "@/components/SiteMenuBar";
 
-/** Menu bar (3.5rem) */
-const CHROME_OFFSET = "pt-14";
+/** Announcement banner (measured at runtime) + menu bar (3.5rem) */
+const CHROME_OFFSET = "calc(var(--qx-banner-h, 48px) + 3.5rem)";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <SiteMenuBar belowAnnouncement={false} />
-      <div className={CHROME_OFFSET}>{children}</div>
+      <AnnouncementBanner />
+      <SiteMenuBar />
+      <div style={{ paddingTop: CHROME_OFFSET }}>{children}</div>
     </>
   );
 }
