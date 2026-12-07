@@ -2,11 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-// Tagged so Qiskit Fall Fest registrations can be attributed back to this
-// banner. Each QuantumX site that runs the banner sets its own utm_source.
-const QFF_URL =
-  "https://qff26.quantumx.foundation/?utm_source=qubit.quantumx.technology&utm_medium=banner&utm_campaign=qff26";
-
 // No theme toggle here, and the page behind the bar is white, so it takes the
 // light-mode grey rather than white, which would vanish into the page.
 const BANNER_BG = "#f0f0f0";
@@ -53,18 +48,6 @@ export function AnnouncementBanner() {
         <span className="sm:hidden">
           <strong>Qiskit Fall Fest 2026</strong>, hosted by QuantumX
         </span>
-        <a
-          href={QFF_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 whitespace-nowrap px-3 py-0.5 text-xs font-semibold transition-opacity hover:opacity-85"
-          style={{ backgroundColor: BANNER_TEXT, color: BANNER_BG }}
-        >
-          Register now
-          <span aria-hidden className="text-[0.85em]">
-            →
-          </span>
-        </a>
       </div>
     </div>
   );
